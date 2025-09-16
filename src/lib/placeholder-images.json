@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "movie-poster-1",
+      "description": "Poster for the movie 'Cosmic Odyssey'",
+      "imageUrl": "https://picsum.photos/seed/101/500/750",
+      "imageHint": "space adventure"
+    },
+    {
+      "id": "movie-poster-2",
+      "description": "Poster for the movie 'Echoes of the Past'",
+      "imageUrl": "https://picsum.photos/seed/102/500/750",
+      "imageHint": "historical drama"
+    },
+    {
+      "id": "movie-poster-3",
+      "description": "Poster for the movie 'Cybernetic Dawn'",
+      "imageUrl": "https://picsum.photos/seed/103/500/750",
+      "imageHint": "sci-fi thriller"
+    },
+    {
+      "id": "movie-poster-4",
+      "description": "Poster for the movie 'The Last Laugh'",
+      "imageUrl": "https://picsum.photos/seed/104/500/750",
+      "imageHint": "stand-up comedy"
+    },
+    {
+      "id": "movie-poster-5",
+      "description": "Poster for the movie 'Midnight Grove'",
+      "imageUrl": "https://picsum.photos/seed/105/500/750",
+      "imageHint": "mystery forest"
+    },
+    {
+      "id": "movie-poster-6",
+      "description": "Poster for the movie 'Ocean's Heart'",
+      "imageUrl": "https://picsum.photos/seed/106/500/750",
+      "imageHint": "ocean romance"
+    },
+    {
+      "id": "movie-poster-7",
+      "description": "Poster for the movie 'Desert Ghosts'",
+      "imageUrl": "https://picsum.photos/seed/107/500/750",
+      "imageHint": "desert western"
+    }
+  ]
 }

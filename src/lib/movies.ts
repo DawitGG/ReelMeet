@@ -42,7 +42,7 @@ export const movies: Movie[] = [
     description: 'An aging comedian plans one last stand-up tour, confronting his past and his legacy along the way.',
     posterUrl: 'https://picsum.photos/seed/104/500/750',
     streaming_platforms: [{ name: 'Prime Video' }],
-    rent_buy_platforms: [{ name 'Google Play' }],
+    rent_buy_platforms: [{ name: 'Google Play' }],
     genres: ['Comedy', 'Drama'],
   },
   {

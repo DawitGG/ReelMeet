@@ -42,10 +42,11 @@ export default function HomePage() {
       const roomId = await createRoom(userId, userName);
       router.push(`/room/${roomId}`);
     } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred.";
       toast({
         variant: "destructive",
         title: "Failed to create room",
-        description: (error as Error).message,
+        description: errorMessage,
       });
       setIsCreating(false);
     }
@@ -65,11 +66,12 @@ export default function HomePage() {
         throw new Error("Room not found or is full.");
       }
     } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred.";
       form.setError("pin", { type: "manual", message: "Invalid PIN." });
       toast({
         variant: "destructive",
         title: "Failed to join room",
-        description: (error as Error).message,
+        description: errorMessage,
       });
     } finally {
       setIsJoining(false);

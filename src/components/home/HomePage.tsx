@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Loader2, PartyPopper, LogIn } from 'lucide-react';
+import { Loader2, PartyPopper, LogIn, AlertTriangle } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,6 +15,7 @@ import { createRoom, joinRoom } from '@/app/actions';
 import { useUser } from '@/hooks/use-user';
 import PenguinIcon from '@/components/icons/penguin-icon';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const joinRoomSchema = z.object({
   pin: z.string().length(4, "PIN must be 4 digits.").regex(/^\d{4}$/, "PIN must be numeric."),
@@ -78,6 +79,8 @@ export default function HomePage() {
     }
   };
 
+  const isFirebaseConfigured = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+
   return (
     <div className="flex flex-col items-center justify-center flex-1 p-4">
       <div className="text-center mb-10">
@@ -92,6 +95,16 @@ export default function HomePage() {
         </p>
       </div>
 
+      {!isFirebaseConfigured && (
+        <Alert variant="destructive" className="max-w-sm mb-8">
+          <AlertTriangle className="h-4 w-4" />
+          <AlertTitle>Configuration Error</AlertTitle>
+          <AlertDescription>
+            The app is not connected to Firebase. Please ensure your environment variables are set up correctly.
+          </AlertDescription>
+        </Alert>
+      )}
+
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>Start a Session</CardTitle>
@@ -100,7 +113,7 @@ export default function HomePage() {
         <CardContent className="space-y-6">
           <Button
             onClick={handleCreateRoom}
-            disabled={isCreating || isJoining || !userId}
+            disabled={isCreating || isJoining || !userId || !isFirebaseConfigured}
             className="w-full"
             size="lg"
           >
@@ -143,7 +156,7 @@ export default function HomePage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" variant="secondary" disabled={isJoining || isCreating || !userId} className="w-full" size="lg">
+              <Button type="submit" variant="secondary" disabled={isJoining || isCreating || !userId || !isFirebaseConfigured} className="w-full" size="lg">
                 {isJoining ? (
                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                 ) : <LogIn />}

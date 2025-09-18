@@ -17,23 +17,18 @@ const getAdminApp = () => {
     return admin.app();
   }
 
-  // This is a workaround for Vercel/Next.js Function bundling.
-  // The service account key is expected to be a JSON string.
-  const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_KEY
-    ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_KEY)
+  // The service account key is expected to be a base64 encoded JSON string.
+  const serviceAccountString = process.env.FIREBASE_SERVICE_ACCOUNT_KEY
+    ? Buffer.from(process.env.FIREBASE_SERVICE_ACCOUNT_KEY, 'base64').toString('utf-8')
     : undefined;
 
-  // The GOOGLE_APPLICATION_CREDENTIALS env var is automatically set by Firebase Hosting and Cloud Run.
-  // It's the recommended way for server-side authentication.
-  if (serviceAccount) {
-    return admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount),
-      projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-    });
-  }
-  
+  const serviceAccount = serviceAccountString
+    ? JSON.parse(serviceAccountString)
+    : undefined;
+
   return admin.initializeApp({
-      projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+    credential: admin.credential.cert(serviceAccount),
+    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
   });
 
 };
@@ -48,10 +43,13 @@ const getClientApp = (): App => {
 
 
 let db: Firestore;
+let adminDb: admin.firestore.Firestore;
 
 if (typeof window === 'undefined') {
   // We are on the server
-  db = getAdminApp().firestore() as unknown as Firestore;
+  const adminApp = getAdminApp();
+  db = adminApp.firestore() as unknown as Firestore;
+  adminDb = adminApp.firestore();
 } else {
   // We are on the client
   db = getFirestore(getClientApp());
@@ -59,4 +57,4 @@ if (typeof window === 'undefined') {
 
 const app = typeof window === 'undefined' ? getAdminApp() : getClientApp();
 
-export { app, db };
+export { app, db, adminDb };

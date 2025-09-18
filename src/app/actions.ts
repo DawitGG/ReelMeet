@@ -2,19 +2,19 @@
 
 import { redirect } from 'next/navigation';
 import { db } from '@/lib/firebase';
-import { 
-  collection, 
-  addDoc, 
-  query, 
-  where, 
-  getDocs, 
-  doc, 
-  updateDoc, 
-  arrayUnion, 
-  serverTimestamp, 
+import {
+  collection,
+  addDoc,
+  query,
+  where,
+  getDocs,
+  doc,
+  updateDoc,
+  arrayUnion,
+  serverTimestamp,
   getDoc,
   writeBatch,
-} from 'firebase/firestore';
+} from 'firebase-admin/firestore';
 import { realtimeMatch } from '@/ai/flows/realtime-match';
 import { movies } from '@/lib/movies';
 import type { Room, User } from '@/lib/types';

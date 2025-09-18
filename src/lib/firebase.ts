@@ -1,6 +1,7 @@
 import { initializeApp, getApps, getApp, App } from 'firebase/app';
 import { getFirestore, Firestore } from 'firebase/firestore';
 import admin from 'firebase-admin';
+import { getFirestore as getAdminFirestore } from 'firebase-admin/firestore';
 
 // Client-side config
 const firebaseConfig = {
@@ -13,7 +14,7 @@ const firebaseConfig = {
 };
 
 let app: App;
-let db: Firestore;
+let db: Firestore | admin.firestore.Firestore;
 let adminDb: admin.firestore.Firestore;
 
 if (typeof window === 'undefined') {
@@ -23,30 +24,25 @@ if (typeof window === 'undefined') {
       ? Buffer.from(process.env.FIREBASE_SERVICE_ACCOUNT_KEY, 'base64').toString('utf-8')
       : undefined;
 
-    if (serviceAccountString) {
+    const serviceAccount = serviceAccountString ? JSON.parse(serviceAccountString) : undefined;
+
+    if (serviceAccount) {
       admin.initializeApp({
-        credential: admin.credential.cert(JSON.parse(serviceAccountString)),
+        credential: admin.credential.cert(serviceAccount),
         projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
       });
-    } else {
-        // In a local environment where service account key might not be set
-        // we can use application default credentials if gcloud CLI is configured.
-        if (process.env.NODE_ENV !== 'production') {
-            try {
-                admin.initializeApp({
-                    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
-                });
-            } catch (e) {
-                console.error("Firebase Admin SDK initialization failed. Ensure service account is configured or you are logged in with `gcloud auth application-default login`.", e);
-            }
-        }
+    } else if (process.env.NODE_ENV !== 'production') {
+      try {
+        admin.initializeApp({
+          projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
+        });
+      } catch (e) {
+        console.error("Firebase Admin SDK initialization failed. Ensure service account is configured or you are logged in with `gcloud auth application-default login`.", e);
+      }
     }
   }
-  adminDb = admin.firestore();
-  // We are assigning the admin `db` instance to the client `db` variable
-  // because server actions will use this file. When they import `db`, they will get the admin instance.
-  // This is a simplification to avoid changing all server actions to use `adminDb`.
-  db = adminDb as unknown as Firestore;
+  db = getAdminFirestore();
+  adminDb = db;
 } else {
   // We are on the client
   app = getApps().length ? getApp() : initializeApp(firebaseConfig);

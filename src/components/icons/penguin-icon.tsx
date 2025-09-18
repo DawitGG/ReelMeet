@@ -19,10 +19,9 @@ const PenguinIcon = (props: SVGProps<SVGSVGElement>) => (
     <path fill="hsl(var(--background))" strokeWidth="1" d="M12 18C10.8954 18 10 17.1046 10 16V11C10 9.89543 10.8954 9 12 9C13.1046 9 14 9.89543 14 11V16C14 17.1046 13.1046 18 12 18Z" />
     {/* Beak */}
     <path d="M11.5 6.5L12 7.25L12.5 6.5Z" fill="hsl(var(--accent))" strokeWidth="0.5" />
-    {/* 3D Glasses */}
-    <path d="M8.5 4.5H11" strokeWidth="2.5" strokeLinecap="butt" stroke="hsl(197 76% 53%)" />
-    <path d="M13 4.5H15.5" strokeWidth="2.5" strokeLinecap="butt" stroke="hsl(0 84.2% 60.2%)" />
-    <line x1="11" y1="4.5" x2="13" y2="4.5" />
+    {/* Eyes */}
+    <circle cx="10.5" cy="5" r="0.5" fill="currentColor" />
+    <circle cx="13.5" cy="5" r="0.5" fill="currentColor" />
     {/* Wings */}
     <path d="M7 10L4 13" />
     <path d="M17 10L20 13" />

@@ -79,7 +79,7 @@ export default function HomePage() {
     }
   };
 
-  const isFirebaseConfigured = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+  const isFirebaseMisconfigured = !process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || !process.env.NEXT_PUBLIC_FIREBASE_APP_ID;
 
   return (
     <div className="flex flex-col items-center justify-center flex-1 p-4">
@@ -95,12 +95,13 @@ export default function HomePage() {
         </p>
       </div>
 
-      {!isFirebaseConfigured && (
+      {isFirebaseMisconfigured && (
         <Alert variant="destructive" className="max-w-sm mb-8">
           <AlertTriangle className="h-4 w-4" />
-          <AlertTitle>Configuration Error</AlertTitle>
+          <AlertTitle>Firebase Configuration Error</AlertTitle>
           <AlertDescription>
-            The app is not connected to Firebase. Please ensure your environment variables are set up correctly.
+            The application is not connected to Firebase correctly. Please ensure your
+            <code>.env</code> file is set up with your project credentials.
           </AlertDescription>
         </Alert>
       )}
@@ -113,7 +114,7 @@ export default function HomePage() {
         <CardContent className="space-y-6">
           <Button
             onClick={handleCreateRoom}
-            disabled={isCreating || isJoining || !userId || !isFirebaseConfigured}
+            disabled={isCreating || isJoining || !userId || isFirebaseMisconfigured}
             className="w-full"
             size="lg"
           >
@@ -156,7 +157,7 @@ export default function HomePage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" variant="secondary" disabled={isJoining || isCreating || !userId || !isFirebaseConfigured} className="w-full" size="lg">
+              <Button type="submit" variant="secondary" disabled={isJoining || isCreating || !userId || isFirebaseMisconfigured} className="w-full" size="lg">
                 {isJoining ? (
                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                 ) : <LogIn />}

@@ -41,7 +41,7 @@ export async function createRoom(userId: string, userName: string): Promise<stri
     const pin = await generateUniquePin();
     const movieIds = movies.map(m => m.id).sort(() => 0.5 - Math.random()); // Shuffle movies
     
-    const roomPayload: Omit<Room, 'id' | 'createdAt'> & { createdAt: any } = {
+    const roomPayload: Omit<Room, 'id' | 'createdAt'> = {
       pin,
       hostId: userId,
       users: [{ id: userId, name: userName }],

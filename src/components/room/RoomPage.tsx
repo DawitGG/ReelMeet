@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { doc, onSnapshot } from 'firebase/firestore';
+import { onSnapshot, collection, doc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { Room, SwipeData } from '@/lib/types';
 import WaitingRoom from './WaitingRoom';

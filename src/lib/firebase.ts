@@ -25,20 +25,18 @@ if (typeof window === 'undefined') {
       : undefined;
 
     const serviceAccount = serviceAccountString ? JSON.parse(serviceAccountString) : undefined;
+    
+    const credential = serviceAccount 
+      ? admin.credential.cert(serviceAccount) 
+      : admin.credential.applicationDefault();
 
-    if (serviceAccount) {
+    try {
       admin.initializeApp({
-        credential: admin.credential.cert(serviceAccount),
+        credential,
         projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
       });
-    } else if (process.env.NODE_ENV !== 'production') {
-      try {
-        admin.initializeApp({
-          projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
-        });
-      } catch (e) {
-        console.error("Firebase Admin SDK initialization failed. Ensure service account is configured or you are logged in with `gcloud auth application-default login`.", e);
-      }
+    } catch(e) {
+      console.error("Firebase Admin SDK initialization failed.", e);
     }
   }
   db = getAdminFirestore();

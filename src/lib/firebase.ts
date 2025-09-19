@@ -14,24 +14,32 @@ const firebaseConfig = {
 
 // Helper function to initialize the Admin SDK
 const initializeAdminApp = () => {
-  const serviceAccountKey = process.env.FIREBASE_SERVICE_ACCOUNT_KEY;
-  if (!serviceAccountKey) {
-    // Fallback to application default credentials if service account key is not present
-    if (!admin.apps.length) {
-       console.log('Initializing Firebase Admin with Application Default Credentials...');
-       admin.initializeApp({
-         projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-       });
-    }
+  if (admin.apps.length > 0) {
     return admin.app();
   }
 
-  // Use service account key if available
-  const serviceAccount = JSON.parse(Buffer.from(serviceAccountKey, 'base64').toString('utf8'));
-  if (!admin.apps.find(app => app?.name === '[DEFAULT]')) {
-    console.log('Initializing Firebase Admin with Service Account...');
+  const serviceAccountKey = process.env.FIREBASE_SERVICE_ACCOUNT_KEY;
+  if (serviceAccountKey) {
+    try {
+      // The key is Base64 encoded, so we need to decode it first, then parse.
+      const serviceAccount = JSON.parse(Buffer.from(serviceAccountKey, 'base64').toString('utf-8'));
+      console.log('Initializing Firebase Admin with Service Account...');
+      admin.initializeApp({
+        credential: admin.credential.cert(serviceAccount),
+        projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+      });
+    } catch(e) {
+      console.error("Failed to parse FIREBASE_SERVICE_ACCOUNT_KEY:", e);
+      // Fallback if parsing fails
+      console.log('Initializing Firebase Admin with Application Default Credentials (fallback)...');
+      admin.initializeApp({
+        projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+      });
+    }
+  } else {
+    // Fallback to application default credentials if service account key is not present
+    console.log('Initializing Firebase Admin with Application Default Credentials...');
     admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount),
       projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
     });
   }
@@ -50,6 +58,4 @@ if (typeof window === 'undefined') {
   db = getFirestore(app);
 }
 
-const adminDb = admin.apps.length ? getAdminFirestore() : undefined;
-
-export { db, adminDb };
+export { db };
